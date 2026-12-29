@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.slabbedworks.VimMode</string>
+<key>CFBundleExecutable</key><string>VimMode</string>
+<key>CFBundleName</key><string>VimMode</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>CFBundleShortVersionString</key><string>1.4</string>
+<key>LSUIElement</key><true/>
+<key>NSAccessibilityUsageDescription</key><string>Translate Vim keys in the Codex text area you activate.</string>
+</dict></plist>

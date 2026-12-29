@@ -1,0 +1,7 @@
+.DS_Store
+*.app/
+*.dSYM/
+.build/
+*.log
+test.*/
+check.*/
