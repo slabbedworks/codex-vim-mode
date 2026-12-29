@@ -1,0 +1,4 @@
+interface:
+  display_name: "VimMode"
+  short_description: "Manage the VimMode editor helper on macOS"
+  default_prompt: "Use $vim-mode to check whether VimMode is installed and running."

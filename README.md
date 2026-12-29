@@ -4,7 +4,33 @@ An experimental macOS menu bar app that translates Vim commands into native edit
 
 **Status** — Automatic editor detection is still being tested. Start with a disposable file. If the menu bar shows `Vim –` or `Vim ?`, commands may appear as literal text.
 
-## Build and run
+## Install through Codex
+
+The repository provides a [Codex marketplace](https://developers.openai.com/plugins/build/plugins). The plugin adds a skill for managing VimMode. A separate Swift app handles keystrokes on your Mac. Installing the skill alone does not launch an app or grant Accessibility access.
+
+Use a recent Codex CLI with `codex plugin` support. Register the GitHub repository once.
+
+```sh
+codex plugin marketplace add https://github.com/slabbedworks/codex-vim-mode.git
+```
+
+In the desktop Plugins directory, select **Slabbedworks** and install **VimMode**. You can also install from the CLI.
+
+```sh
+codex plugin add vim-mode@slabbedworks
+```
+
+With Xcode or the Xcode Command Line Tools installed, start a local Codex chat and try one of these requests.
+
+- `Use $vim-mode to install and start VimMode on this Mac.`
+- `Use $vim-mode to check my installation without changing it.`
+- `Use $vim-mode to remove the native helper.`
+
+The scripts manage `~/Applications/VimMode.app` with bundle ID `com.slabbedworks.VimMode`. If an older build has a different ID, quit and move it aside before installing. The installer leaves unrelated apps alone.
+
+To remove both components, quit the helper and request its removal before uninstalling the plugin. Revoke its Accessibility permission in System Settings. Then run `codex plugin remove vim-mode@slabbedworks`. To disconnect the repository, run `codex plugin marketplace remove slabbedworks`.
+
+## Build directly from source
 
 Use macOS with Xcode or the Xcode Command Line Tools installed. Quit any running copy of VimMode before rebuilding.
 
@@ -16,6 +42,8 @@ open ~/Applications/VimMode.app
 ```
 
 The build runs four test suites and installs an ad hoc signed app. To run the tests and build without replacing your installed copy, use `VIMMODE_DEST="$PWD/VimMode.app" ./build.sh`. The tests exercise command translation, keyboard events, AppKit text editing and focus rules. They do not interact with a live Codex window.
+
+Run `./tests/plugin.sh` to check marketplace discovery, the cached build, diagnostics, removal and protection of unrelated apps with an isolated Codex profile. This test does not start the helper.
 
 ## Activation
 

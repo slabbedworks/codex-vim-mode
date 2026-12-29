@@ -1,0 +1,12 @@
+{
+  "name": "slabbedworks",
+  "interface": { "displayName": "Slabbedworks" },
+  "plugins": [
+    {
+      "name": "vim-mode",
+      "source": { "source": "local", "path": "./plugins/vim-mode" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vim-mode",
+  "version": "1.4.0",
+  "description": "Install, diagnose and remove the experimental VimMode helper for the Codex file editor on macOS.",
+  "author": { "name": "Slabbedworks" },
+  "homepage": "https://github.com/slabbedworks/codex-vim-mode",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "VimMode",
+        "shortDescription": "Manage Vim shortcuts for the Codex editor on macOS",
+        "defaultPrompt": ["Check whether VimMode is installed and running on this Mac."]
+      }
+    }
+  }
+}
